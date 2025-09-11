@@ -10,7 +10,8 @@ const HttpStatus = {
   NOT_FOUND: 404,
 
   // Server error responses
-  INTERNAL_SERVER_ERROR: 500
-}
+  INTERNAL_SERVER_ERROR: 500,
+  SERVICE_UNAVAILABLE: 503,
+};
 
 module.exports = HttpStatus;

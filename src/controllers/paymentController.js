@@ -11,8 +11,12 @@ const initiatePayment = async (req, res, next) => {
     if (!userId)
       return next(throwError("User ID is not found!", HttpStatus.BAD_REQUEST));
 
-    let existingPayment = await paymentRepo.getPaymentByField({ orderId, userId });
-    let payment = existingPayment || await paymentRepo.create(userId, orderId);
+    let existingPayment = await paymentRepo.getPaymentByField({
+      orderId,
+      userId,
+    });
+    let payment =
+      existingPayment || (await paymentRepo.create(userId, orderId));
 
     const orderService = process.env.ORDER_SERVICE;
     // EXTERNAL SERVICE CALL
@@ -43,7 +47,13 @@ const initiatePayment = async (req, res, next) => {
       },
     });
   } catch (err) {
-    next(err);
+    return next(
+      throwError(
+        "Failed to communicate with order service",
+        HttpStatus.SERVICE_UNAVAILABLE,
+        err.message
+      )
+    );
   }
 };
 
