@@ -8,6 +8,6 @@ RUN npm install --production
 
 COPY ./ ./
 
-EXPOSE 3003
+EXPOSE 3004
 
 CMD ["node", "src/index.js"]

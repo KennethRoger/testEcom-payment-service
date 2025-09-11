@@ -1,4 +1,4 @@
-const Payment = require("../models/mysql/order/model");
+const Payment = require("../models/mysql/payment/model");
 
 class PaymentRepository {
   create(userId, orderId) {
@@ -6,7 +6,11 @@ class PaymentRepository {
   }
 
   getPaymentById(paymentId) {
-    return Payment.findByPk(orderId);
+    return Payment.findByPk(paymentId);
+  }
+
+  getPaymentByField(field) {
+    return Payment.findOne({ where: field});
   }
 
   getAllPayments() {
