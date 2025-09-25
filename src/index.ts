@@ -1,12 +1,13 @@
-require("dotenv").config();
+import dotenv from "dotenv"
+dotenv.config()
 
-const express = require("express");
+import express from "express"
 const app = express();
 
-const sequelize = require("./models/mysql/connectDB");
+import sequelize from "./models/mysql/connectDB.js"
 
-const errorHandler = require("./middlewares/errorHandler");
-const paymentRoutes = require("./routes/paymentRoutes");
+import errorHandler from "./middlewares/errorHandler.js"
+import paymentRoutes from "./routes/paymentRoutes.js"
 
 app.use(express.json());
 

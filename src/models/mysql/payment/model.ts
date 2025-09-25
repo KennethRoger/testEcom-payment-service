@@ -1,5 +1,5 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../connectDB");
+import { DataTypes } from "sequelize";
+import sequelize from "../connectDB.js";
 
 const Payment = sequelize.define(
   "Payment",
@@ -23,4 +23,4 @@ const Payment = sequelize.define(
   }
 );
 
-module.exports = Payment;
+export default Payment;
